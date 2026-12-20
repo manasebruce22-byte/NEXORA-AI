@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>NEXORA AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090711;--panel:#171020;--line:#382647;--purple:#a855f7;--light:#d7b5ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#211033 0%,var(--bg) 55%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:18px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #30213f;background:#0b0812cc}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#d8b4fe,#6b21a8);display:grid;place-items:center;color:#160b20;font-size:27px;font-weight:900;box-shadow:0 0 24px #9333ea55}
+h1{font-size:21px;letter-spacing:1.5px;margin:0}
+header small{color:var(--light);font-size:10px;letter-spacing:1.4px}
+main{max-width:760px;margin:auto;padding:24px 17px 50px}
+.hero{text-align:center;padding:45px 8px 30px}
+.tag{color:#c084fc;letter-spacing:3px;font-size:11px;font-weight:bold}
+.hero h2{font-size:clamp(30px,8vw,44px);margin:14px 0 10px}
+.hero p{color:#b9adca;line-height:1.6;max-width:510px;margin:auto}
+.composer{background:#15101f;border:1px solid #57366f;border-radius:18px;padding:14px;box-shadow:0 12px 40px #0005}
+textarea{width:100%;min-height:115px;resize:vertical;background:transparent;color:white;border:0;outline:0;font:16px Arial;padding:8px}
+textarea::placeholder{color:#8d819a}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(100deg,#a855f7,#6b21a8);color:white;font-size:14px;font-weight:bold;cursor:pointer}
+button.secondary{background:#261832;border:1px solid #49305e}
+.actions button:first-child{flex:1}
+.results{display:grid;gap:12px;margin-top:18px}
+.panel{background:linear-gradient(145deg,#191222,#100c17);border:1px solid var(--line);border-radius:16px;padding:17px}
+.panel h3{margin:0 0 10px;color:var(--light);font-size:14px}
+.answer{color:#ddd4e8;line-height:1.6;white-space:pre-wrap}
+.note{font-size:12px;color:#988ba6;line-height:1.5;margin:16px 4px}
+footer{text-align:center;color:#776b83;padding:25px;font-size:11px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">N</div>
+  <div><h1>NEXORA AI</h1><small>TWO AI MINDS. ONE POWERFUL HQ.</small></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="tag">WELCOME TO THE FUTURE</div>
+    <h2>Think beyond limits.</h2>
+    <p>Explore ideas, ask questions and bring different AI perspectives together — all in one place.</p>
+  </section>
+  <section class="composer">
+    <textarea id="prompt" placeholder="Ask NEXORA anything..."></textarea>
+    <div class="actions">
+      <button onclick="askNexora()">✦ Ask NEXORA</button>
+      <button class="secondary" onclick="clearPrompt()">Clear</button>
+    </div>
+  </section>
+  <section class="results" id="results">
+    <div class="panel">
+      <h3>✦ YOUR AI HEADQUARTERS</h3>
+      <div class="answer">Your workspace is ready. Enter a question to try the interface preview.</div>
+    </div>
+  </section>
+  <p class="note">Preview build: ChatGPT and Gemini connections are not active yet. They will be added through a secure server connection in a later build.</p>
+</main>
+<footer>NEXORA AI · YOUR IDEAS, AMPLIFIED</footer>
+<script>
+function askNexora(){
+  const q=document.getElementById('prompt').value.trim();
+  if(!q){alert('Please enter a question first.');return;}
+  const panel=document.createElement('div');
+  panel.className='panel';
+  const heading=document.createElement('h3');
+  heading.textContent='✦ NEXORA AI PREVIEW';
+  const answer=document.createElement('div');
+  answer.className='answer';
+  answer.textContent='Your question:\n'+q+'\n\nThe NEXORA interface is working. ChatGPT and Gemini connections will be added through a secure backend.';
+  panel.append(heading,answer);
+  document.getElementById('results').replaceChildren(panel);
+}
+function clearPrompt(){
+  document.getElementById('prompt').value='';
+  document.getElementById('results').innerHTML='<div class="panel"><h3>✦ YOUR AI HEADQUARTERS</h3><div class="answer">Ready for your next question.</div></div>';
+}
+</script>
+</body>
+</html>
